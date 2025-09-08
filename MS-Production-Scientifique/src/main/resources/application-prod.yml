@@ -1,0 +1,36 @@
+# Configuration for Production Environment
+server:
+  port: 8020
+
+app:
+  upload:
+    directory:  # Chemin du dossier pour chargement des documents.
+    extensions: image/jpeg,image/png,image/jpg,application/pdf
+  #alexsis:
+    #ws:
+      #adherent: http://127.0.0.1:8082/api/adherent
+spring:
+  datasource:
+    driver-class-name: #com.mysql.cj.jdbc.Driver #com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:postgresql://localhost:5432/uh2c_production_scientifique
+    username: postgres
+    password: 1392019
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: production-scientifique_service
+  devtools:
+    add-properties: false
+
+logging:
+  level:
+    root: error
+    web: error
+    sql: error
